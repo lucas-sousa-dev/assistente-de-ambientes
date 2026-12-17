@@ -59,5 +59,15 @@ A API de edição deve receber imagem + instrução + máscara opcional e devolv
 5. Medição assistida, persistência e refinamentos.
 6. Custos, autenticação, planos e lançamento.
 
-## Estado encontrado em 2026-11-01
-O index.html contém interface e simulação ilustrativa local (canvas, emojis e cores), mas não há chamada de API de edição real na função criarProjeto. O chat usa palavras-chave, não um modelo de IA. O Worker Cloudflare ainda não foi auditado, pois seu código não está disponível no repositório consultado.
+## Estado encontrado em 2026-11-01 (registro histórico)
+O frontend original continha prévia ilustrativa e chat por palavras-chave. A auditoria inicial precedeu a revisão do Worker.
+
+## Revisão de estado — 17/12/2026
+
+- Implementados no frontend: briefing, envio de arquivo/câmera, prévia Canvas, pintura localizada por toque e polígono, paleta contínua/HEX, comparação manual de medidas, persistência local e download de prévia.
+- Implementado no código: chamada experimental à API de edição e tratamento de resposta, validação no Worker e bloqueio por configuração. O chat continua baseado em palavras-chave.
+- A publicação do Worker foi registrada com sucesso no histórico, mas a edição está desativada em `wrangler.jsonc` e requer autenticação privada quando habilitada; o frontend não envia o token. Não há edição generativa pública validada.
+- A análise de plantas com medidas reais, a geração 3D, a edição por máscara no backend e a monetização permanecem requisitos futuros.
+- Critérios de aceitação que exigem geração real ou preservação de pixels externos à máscara seguem pendentes de validação em testes reais.
+
+Consulte o [README.md](README.md) para arquitetura atual e o [CHANGELOG.md](CHANGELOG.md) para o histórico. Atualize estes requisitos quando a implementação mudar.
